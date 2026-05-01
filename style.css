@@ -1,0 +1,388 @@
+/* ==========================================================================
+   TodoApp — JavaFX Stylesheet
+   Supports Light Mode (default) and Dark Mode (.dark on root)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   FONTS & ROOT VARIABLES (Light Mode Defaults)
+   -------------------------------------------------------------------------- */
+.root-pane {
+    -fx-background-color: #F5F7FA;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    /* Color palette */
+    --bg-primary:      #F5F7FA;
+    --bg-secondary:    #FFFFFF;
+    --bg-form:         #FFFFFF;
+    --bg-list:         #FFFFFF;
+    --bg-top-bar:      #2D3561;
+    --bg-bottom-bar:   #FFFFFF;
+    --text-primary:    #1A1D2E;
+    --text-secondary:  #6B7280;
+    --border-color:    #E2E8F0;
+    --accent:          #4F6BED;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE OVERRIDES (applied when .dark is on root)
+   -------------------------------------------------------------------------- */
+.dark {
+    -fx-background-color: #0F1117;
+
+    --bg-primary:      #0F1117;
+    --bg-secondary:    #1A1D2E;
+    --bg-form:         #1A1D2E;
+    --bg-list:         #1A1D2E;
+    --bg-top-bar:      #0A0C14;
+    --bg-bottom-bar:   #1A1D2E;
+    --text-primary:    #E8EBF5;
+    --text-secondary:  #9AA5B4;
+    --border-color:    #2D3348;
+    --accent:          #6C8AFF;
+}
+
+/* --------------------------------------------------------------------------
+   TOP BAR
+   -------------------------------------------------------------------------- */
+.top-bar {
+    -fx-background-color: #2D3561;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 2);
+}
+
+.dark .top-bar {
+    -fx-background-color: #0A0C14;
+}
+
+.app-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.5px;
+}
+
+/* --------------------------------------------------------------------------
+   INPUT FORM
+   -------------------------------------------------------------------------- */
+.input-form {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);
+}
+
+.dark .input-form {
+    -fx-background-color: #1A1D2E;
+    -fx-border-color: #2D3348;
+}
+
+.input-form .label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.dark .input-form .label {
+    -fx-text-fill: #9AA5B4;
+}
+
+.task-input {
+    -fx-background-color: #F9FAFB;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: #111827;
+}
+
+.task-input:focused {
+    -fx-border-color: #4F6BED;
+    -fx-effect: dropshadow(gaussian, rgba(79,107,237,0.25), 6, 0, 0, 0);
+}
+
+.dark .task-input {
+    -fx-background-color: #0F1117;
+    -fx-border-color: #2D3348;
+    -fx-text-fill: #E8EBF5;
+}
+
+.dark .task-input:focused {
+    -fx-border-color: #6C8AFF;
+}
+
+/* --------------------------------------------------------------------------
+   DATE PICKER
+   -------------------------------------------------------------------------- */
+.date-picker > .text-field {
+    -fx-background-color: #F9FAFB;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6 0 0 6;
+    -fx-background-radius: 6 0 0 6;
+    -fx-padding: 7 10 7 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #111827;
+}
+
+.dark .date-picker > .text-field {
+    -fx-background-color: #0F1117;
+    -fx-border-color: #2D3348;
+    -fx-text-fill: #E8EBF5;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #4F6BED;
+    -fx-background-radius: 0 6 6 0;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+/* --------------------------------------------------------------------------
+   PRIORITY COMBO BOX
+   -------------------------------------------------------------------------- */
+.priority-box {
+    -fx-background-color: #F9FAFB;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 13px;
+}
+
+.dark .priority-box {
+    -fx-background-color: #0F1117;
+    -fx-border-color: #2D3348;
+    -fx-text-fill: #E8EBF5;
+}
+
+.priority-box .list-cell {
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+}
+
+.dark .priority-box .list-cell {
+    -fx-text-fill: #E8EBF5;
+    -fx-background-color: #0F1117;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS
+   -------------------------------------------------------------------------- */
+.btn-primary {
+    -fx-background-color: #4F6BED;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3A56D4;
+    -fx-effect: dropshadow(gaussian, rgba(79,107,237,0.4), 8, 0, 0, 2);
+}
+
+.btn-add {
+    -fx-font-size: 14px;
+    -fx-padding: 10 0 10 0;
+}
+
+.btn-danger {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #DC2626;
+}
+
+.btn-success {
+    -fx-background-color: #10B981;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #059669;
+}
+
+.btn-secondary {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 7;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 7;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: rgba(255,255,255,0.25);
+}
+
+/* --------------------------------------------------------------------------
+   TASK LIST
+   -------------------------------------------------------------------------- */
+.list-container {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);
+}
+
+.dark .list-container {
+    -fx-background-color: #1A1D2E;
+    -fx-border-color: #2D3348;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #374151;
+}
+
+.dark .section-title {
+    -fx-text-fill: #9AA5B4;
+}
+
+.task-list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.task-list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 2 0 2 0;
+}
+
+.task-list-view .list-cell:selected {
+    -fx-background-color: #EEF2FF;
+    -fx-background-radius: 8;
+}
+
+.dark .task-list-view .list-cell:selected {
+    -fx-background-color: #2D3561;
+}
+
+.task-list-view .placeholder .label {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   TASK CELL INTERNAL COMPONENTS
+   -------------------------------------------------------------------------- */
+.task-cell-box {
+    -fx-background-color: #F9FAFB;
+    -fx-background-radius: 8;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.dark .task-cell-box {
+    -fx-background-color: #0F1117;
+    -fx-border-color: #2D3348;
+}
+
+.completed-task {
+    -fx-background-color: #F3F4F6;
+    -fx-border-color: #D1D5DB;
+    -fx-opacity: 0.75;
+}
+
+.dark .completed-task {
+    -fx-background-color: #0A0C14;
+    -fx-border-color: #1E2235;
+}
+
+.task-title-text {
+    -fx-font-size: 14px;
+    -fx-fill: #111827;
+}
+
+.dark .task-title-text {
+    -fx-fill: #E8EBF5;
+}
+
+.deadline-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6B7280;
+}
+
+.dark .deadline-label {
+    -fx-text-fill: #6B7A99;
+}
+
+/* --------------------------------------------------------------------------
+   PRIORITY DOT (small colored circle in cell)
+   -------------------------------------------------------------------------- */
+.priority-dot {
+    -fx-background-radius: 50%;
+    -fx-min-width: 10px;
+    -fx-min-height: 10px;
+    -fx-max-width: 10px;
+    -fx-max-height: 10px;
+}
+
+.dot-high   { -fx-background-color: #EF4444; }
+.dot-medium { -fx-background-color: #F59E0B; }
+.dot-low    { -fx-background-color: #10B981; }
+
+/* --------------------------------------------------------------------------
+   PRIORITY BADGE (pill in top-right of cell)
+   -------------------------------------------------------------------------- */
+.priority-badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 99;
+    -fx-text-fill: white;
+}
+
+.badge-high   { -fx-background-color: #EF4444; }
+.badge-medium { -fx-background-color: #F59E0B; }
+.badge-low    { -fx-background-color: #10B981; }
+
+/* --------------------------------------------------------------------------
+   BOTTOM BAR
+   -------------------------------------------------------------------------- */
+.bottom-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}
+
+.dark .bottom-bar {
+    -fx-background-color: #1A1D2E;
+    -fx-border-color: #2D3348;
+}
+
+.status-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6B7280;
+}
+
+.status-label.success { -fx-text-fill: #059669; }
+.status-label.error   { -fx-text-fill: #EF4444; }
+.status-label.info    { -fx-text-fill: #6B7280; }
+
+.dark .status-label         { -fx-text-fill: #6B7A99; }
+.dark .status-label.success { -fx-text-fill: #34D399; }
+.dark .status-label.error   { -fx-text-fill: #F87171; }
